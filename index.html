@@ -3,164 +3,169 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HV GameHub™ - Game, APK & Buku Online</title>
+<title>HV Hub™ - Game APK & Book Finder</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
-body{background:#f4f4f4;color:#111;transition:background 0.3s,color 0.3s;}
-body.dark-mode{background:#111;color:#fff;}
-.header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:.5rem 1rem;background:#6200ea;color:#fff;}
-.header .logo{font-weight:bold;font-size:1.2rem;display:flex;align-items:center;gap:.5rem;}
-.header .account{cursor:pointer;padding:5px 10px;background:#3700b3;border-radius:5px;}
-.header .account:hover{background:#4b00c7;}
-.search-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:1rem;}
-.search-bar input{flex:1;padding:.5rem 1rem;font-size:1rem;border:1px solid #ccc;border-radius:5px;}
-.search-bar button{padding:.5rem 1rem;background:#6200ea;color:#fff;border:none;border-radius:5px;}
-.menu{position:relative;}
-.menu-btn{padding:.5rem;background:#3700b3;color:#fff;border:none;border-radius:5px;}
-.menu-dropdown{position:absolute;top:100%;right:0;background:#333;color:#fff;min-width:180px;padding:.5rem;border-radius:5px;display:none;z-index:1000;}
-.menu-dropdown button{display:block;width:100%;margin:.2rem 0;background:none;color:#fff;border:none;text-align:left;padding:.5rem;}
-.game-list{display:flex;flex-wrap:wrap;gap:.5rem;padding:1rem;justify-content:center;}
-.game-item{flex:1 1 200px;max-width:250px;background:#ddd;padding:.5rem;border-radius:8px;text-align:center;cursor:pointer;transition:transform .2s;}
-.game-item:hover{transform:scale(1.05);}
-.game-item img{max-width:100%;height:120px;object-fit:cover;border-radius:5px;margin-bottom:.5rem;}
-.popup-bg{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);display:none;justify-content:center;align-items:center;z-index:1000;}
-.popup{background:#6200ea;color:#fff;padding:1rem;border-radius:10px;max-width:90%;width:350px;position:relative;}
-.popup img{width:80px;height:80px;object-fit:cover;display:block;margin:0 auto .5rem;}
-.popup .close{position:absolute;top:10px;right:10px;background:red;border:none;color:#fff;padding:5px 10px;border-radius:5px;}
-.popup h3{text-align:center;margin-bottom:.5rem;}
-.popup .specs{font-size:.9rem;margin-bottom:.5rem;white-space:pre-line;}
-.popup .links a{display:block;background:#3700b3;color:#fff;padding:.4rem;margin:.2rem 0;border-radius:5px;text-align:center;}
-.footer{margin-top:2rem;padding:1rem;text-align:center;background:#3700b3;color:#fff;display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;align-items:center;}
-.footer .label{border:1px solid #fff;padding:.2rem .5rem;border-radius:5px;}
-body.dark-mode .popup{background:#2c2c2c;}
-body.dark-mode .game-item{background:#333;color:#fff;}
-body.dark-mode .search-bar input{background:#222;color:#fff;border:1px solid #555;}
-@media(max-width:768px){.header{flex-direction:column;align-items:stretch;gap:.5rem;}.search-bar{flex-direction:column;}.game-item{flex:1 1 100%;}.menu-dropdown{width:95%;right:2.5%;}}
+body{margin:0;font-family:sans-serif;background:#f5f5f5;color:#000;transition:0.3s;}
+header{display:flex;align-items:center;gap:10px;padding:10px;background:#6200ea;color:white;flex-wrap:wrap;}
+header .logo{font-size:22px;font-weight:bold;}
+#search{flex:1;padding:8px;}
+button{padding:6px 12px;cursor:pointer;}
+#list,#trending-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:10px;}
+.card{background:white;border-radius:10px;overflow:hidden;cursor:pointer;transition:0.2s;}
+.card:hover{transform:scale(1.05);}
+.card img{width:100%;height:140px;object-fit:cover;border-radius:8px;}
+footer{text-align:center;padding:20px;background:#eee;display:flex;justify-content:center;gap:15px;flex-wrap:wrap;}
+.avatar{width:35px;height:35px;border-radius:50%;background:white;cursor:pointer;}
+.modal-bg{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;z-index:1000;}
+.modal{background:white;padding:20px;border-radius:10px;max-width:400px;width:90%;position:relative;}
+.modal h4{margin-top:0;text-align:center;}
+.modal .close{position:absolute;top:10px;right:10px;background:red;color:white;border:none;border-radius:50%;width:25px;height:25px;cursor:pointer;}
+.modal a{display:block;margin:5px 0;color:blue;text-decoration:underline;}
+.premium-box{padding:10px;margin:10px 0;border:1px dashed #999;}
+.mode-switch{margin-left:10px;display:flex;align-items:center;gap:5px;}
+.comment-box{margin-top:10px;}
+.comment-box input{width:80%;padding:5px;}
+.comment-box button{padding:5px;}
 </style>
 </head>
 <body>
-<div class="header">
-  <div class="logo">HV GameHub™</div>
-  <div class="account" onclick="toggleAccount()">
-    <span id="accountName">Guest</span>
-  </div>
+
+<header>
+<div class="logo">HV Finder™</div>
+<input id="search" placeholder="Search game, app, book">
+<button onclick="search()">Search</button>
+<button onclick="openFilter()">Filter</button>
+<img id="avatar" class="avatar" onclick="openAccount()">
+<label class="mode-switch">🌙<input type="checkbox" id="modeToggle"></label>
+</header>
+
+<section id="recommend">
+<h3>Recommended</h3>
+<div id="list"></div>
+</section>
+
+<section id="trending">
+<h3>Trending Games 🔥</h3>
+<div id="trending-list"></div>
+</section>
+
+<footer>
+<span>Powered by NOT MONEY</span>
+<span id="premium-label" style="border:1px dashed #999;padding:2px 5px;">Belum Premium</span>
+<span onclick="reportBug()" style="cursor:pointer;color:blue;">Report Bug</span>
+<span onclick="donate()" style="cursor:pointer;color:blue;">Bantu Kami</span>
+</footer>
+
+<!-- Modal Game -->
+<div class="modal-bg" id="modalBg">
+<div class="modal" id="modalContent">
+<button class="close" onclick="closeModal()">X</button>
+<h4 id="modalTitle"></h4>
+<img id="modalLogo" src="" style="width:100px;height:100px;display:block;margin:0 auto;border-radius:10px;">
+<p id="modalDetails" style="white-space:pre-line;"></p>
+<div>
+<a id="link1" href="#" target="_blank">Official</a>
+<a id="link2" href="#" target="_blank">Website</a>
+<a id="link3" href="#" target="_blank">Mod</a>
 </div>
-
-<div class="search-bar">
-  <input type="text" id="searchInput" placeholder="Search game, apk, buku..." onkeypress="searchEnter(event)">
-  <button onclick="performSearch()">Search</button>
-  <div class="menu">
-    <button class="menu-btn" onclick="toggleMenu()">☰</button>
-    <div class="menu-dropdown" id="menuDropdown">
-      <button onclick="toggleDarkMode()">Mode Malam / Siang</button>
-      <button onclick="openMembership()">Membership</button>
-      <button onclick="openFeedback()">Feedback</button>
-      <button onclick="openDonation()">Donasi</button>
-    </div>
-  </div>
+<div class="comment-box">
+<input id="commentInput" placeholder="Tulis komentar...">
+<button onclick="addComment()">Kirim</button>
+<div id="comments"></div>
 </div>
-
-<div class="game-list" id="gameList"></div>
-
-<div class="popup-bg" id="popupBg">
-  <div class="popup" id="popupContent">
-    <button class="close" onclick="closePopup()">X</button>
-    <img id="popupImg" src="" alt="Logo">
-    <h3 id="popupName"></h3>
-    <div class="specs" id="popupSpecs"></div>
-    <div class="links" id="popupLinks"></div>
-  </div>
 </div>
-
-<div class="footer">
-  <div>Powered by HV Hub™</div>
-  <div class="label" id="premiumLabel">Belum Premium</div>
-  <a href="#" onclick="openFeedback()">Report Bug</a>
-  <a href="#" onclick="openDonation()">Bantu Kami</a>
 </div>
 
 <script>
-let currentUser=null; // Simulasi akun login/logout
-
-// Data Game/Apk/Buku
-const gameData=[
-  {name:'Minecraft',platform:'PC, Android, iOS',genre:'Sandbox',size:'200MB',date:'18-11-2011',
-    links:[
-      {label:'Ori (Store 1)',url:'https://www.minecraft.net/en-us'},
-      {label:'Ori (Store 2)',url:'https://example.com/minecraft-official'},
-      {label:'Mod',url:'https://example.com/minecraft-mod'}
-    ],
-    img:'https://via.placeholder.com/150x120.png?text=Minecraft'},
-  {name:'Among Us',platform:'PC, Android, iOS',genre:'Party',size:'70MB',date:'15-06-2018',
-    links:[
-      {label:'Ori',url:'https://innersloth.com/gameAmongUs.php'},
-      {label:'Mod',url:'https://example.com/amongus-mod'}
-    ],
-    img:'https://via.placeholder.com/150x120.png?text=Among+Us'},
-  {name:'Genshin Impact',platform:'PC, Android, iOS',genre:'RPG',size:'12GB',date:'28-09-2020',
-    links:[
-      {label:'Ori',url:'https://genshin.hoyoverse.com'},
-      {label:'Mod',url:'https://example.com/genshin-mod'}
-    ],
-    img:'https://via.placeholder.com/150x120.png?text=Genshin+Impact'}
-];
-
-const listContainer=document.getElementById('gameList');
-function renderList(data){
-  listContainer.innerHTML='';
-  data.forEach(g=>{
-    const div=document.createElement('div');
-    div.className='game-item';
-    div.onclick=()=>openPopup(g);
-    div.innerHTML=`<img src="${g.img}" alt="${g.name}"><div>${g.name}</div>`;
-    listContainer.appendChild(div);
+// ===== DATA FALLBACK 250 ITEM =====
+const dataGames=[];
+for(let i=1;i<=250;i++){
+  let type=(i%4===0)?"PPSSPP":"Game";
+  let platform=(i%5===0)?"Android":(i%3===0)?"Windows":"All";
+  let genre=(i%3===0)?"Racing":(i%2===0)?"RPG":"Action";
+  dataGames.push({
+    name:`${type} ${i}`,
+    genres:[genre],
+    rating:(Math.random()*5).toFixed(1),
+    platforms:[platform],
+    thumbnail:"https://via.placeholder.com/150",
+    comments:[]
   });
 }
-renderList(gameData);
 
-// Fungsi Menu & Dark Mode
-function toggleMenu(){const menu=document.getElementById('menuDropdown');menu.style.display=menu.style.display==='block'?'none':'block';}
-function toggleDarkMode(){document.body.classList.toggle('dark-mode');}
-
-// Popup
-function openPopup(game){
-  document.getElementById('popupBg').style.display='flex';
-  document.getElementById('popupName').innerText=game.name;
-  document.getElementById('popupSpecs').innerText=`Platform: ${game.platform}\nGenre: ${game.genre}\nSize: ${game.size}\nRelease: ${game.date}`;
-  document.getElementById('popupImg').src=game.img;
-  let linksHTML='';
-  game.links.forEach(link=>{
-    linksHTML+=`<a href="${link.url}" target="_blank">${link.label}</a>`;
+// ===== RENDER LIST =====
+function renderList(games,containerId){
+  const list=document.getElementById(containerId);
+  list.innerHTML="";
+  games.forEach(g=>{
+    const card=document.createElement("div");
+    card.className="card";
+    card.innerHTML=`<img src="${g.thumbnail}" onerror="this.src='https://via.placeholder.com/150'"><h4>${g.name}</h4><p>⭐ ${g.rating}</p>`;
+    card.onclick=()=>openGamePopup(g);
+    list.appendChild(card);
   });
-  document.getElementById('popupLinks').innerHTML=linksHTML;
 }
-function closePopup(){document.getElementById('popupBg').style.display='none';}
+renderList(dataGames,"list");
+renderList(dataGames,"trending-list");
 
-// Search
-function performSearch(){
-  const val=document.getElementById('searchInput').value.toLowerCase();
-  const results=gameData.filter(g=>g.name.toLowerCase().includes(val));
-  if(results.length===0){listContainer.innerHTML='<div style="text-align:center; width:100%;">Item tidak ditemukan</div>';}
-  else renderList(results);
+// ===== SEARCH =====
+function search(){
+  const q=document.getElementById("search").value.toLowerCase();
+  const filtered=dataGames.filter(g=>g.name.toLowerCase().includes(q));
+  if(filtered.length===0) alert("Item tidak ditemukan atau belum ditambahkan");
+  renderList(filtered,"list");
 }
-function searchEnter(e){if(e.key==='Enter') performSearch();}
+document.getElementById("search").addEventListener("keypress",e=>{
+  if(e.key==="Enter") search();
+});
 
-// Membership
-function openMembership(){alert('Transfer ke Dana: 085752307246 (Mingguan, Bulanan, Tahunan)');}
-
-// Feedback & Donasi
-function openFeedback(){window.open('https://www.instagram.com/fransisko_deo_d.s.e?igsh=MXkwM2MyZ2xtZHhIZA==','_blank');}
-function openDonation(){window.open('https://saweria.co/Deofdp','_blank');}
-
-// Akun login/logout
-function toggleAccount(){
-  if(currentUser){
-    if(confirm('Logout?')){currentUser=null;document.getElementById('accountName').innerText='Guest';}
-  } else {
-    const name=prompt('Masukkan nama akun:','User123');
-    if(name){currentUser=name;document.getElementById('accountName').innerText=currentUser;}
+// ===== POPUP GAME =====
+let currentGame=null;
+function openGamePopup(g){
+  currentGame=g;
+  document.getElementById("modalTitle").textContent=g.name;
+  document.getElementById("modalLogo").src=g.thumbnail;
+  document.getElementById("modalDetails").textContent=
+    `Genre: ${g.genres.join(", ")}\nRating: ${g.rating}\nPlatform: ${g.platforms.join(", ")}`;
+  document.getElementById("link1").href=`https://google.com/search?q=${g.name}`;
+  document.getElementById("link2").href=`https://rawg.io/games/${g.name.replace(/\s/g,"-")}`;
+  document.getElementById("link3").href=`https://happymod.com/search.html?q=${g.name}`;
+  const commentsDiv=document.getElementById("comments");
+  commentsDiv.innerHTML=g.comments.map(c=>`<p>${c}</p>`).join("");
+  document.getElementById("modalBg").style.display="flex";
+}
+function closeModal(){ document.getElementById("modalBg").style.display="none"; }
+function addComment(){
+  const txt=document.getElementById("commentInput").value;
+  if(txt && currentGame){
+    currentGame.comments.push(txt);
+    document.getElementById("comments").innerHTML=currentGame.comments.map(c=>`<p>${c}</p>`).join("");
+    document.getElementById("commentInput").value="";
   }
 }
+
+// ===== MEMBERSHIP / DONASI / FEEDBACK =====
+function openMembership(){ alert("Mingguan: 8k\nBulanan: 25k\nTahunan: 200k\nTransfer: 085752307246"); }
+function reportBug(){ window.open("https://www.instagram.com/fransisko_deo_d.s.e?igsh=MXkwM2MyZ2xtZHhIZA==","_blank"); }
+function donate(){ window.open("https://saweria.co/Deofdp","_blank"); }
+
+// ===== MODE MALAM =====
+document.getElementById("modeToggle").addEventListener("change",e=>{
+  if(e.target.checked){
+    document.body.style.background="#121212";
+    document.body.style.color="white";
+    document.querySelectorAll(".card").forEach(c=>c.style.background="#2c2c2c");
+  } else{
+    document.body.style.background="#f5f5f5";
+    document.body.style.color="#000";
+    document.querySelectorAll(".card").forEach(c=>c.style.background="white");
+  }
+});
+
+// ===== ACCOUNT & FILTER PLACEHOLDER =====
+function openAccount(){ alert("Akun: Custom profil + login/logout (Google/Facebook/VK)"); }
+function openFilter(){ alert("Filter Game: Genre, Platform, Rating, Mod/Original, PPSSPP"); }
+
 </script>
 </body>
 </html>
